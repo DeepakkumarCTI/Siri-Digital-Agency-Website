@@ -58,8 +58,21 @@ export default function Footer() {
           </p>
         </div>
       </div>
-      <div className="border-t border-white/10 py-3 text-center text-[11px] text-white/60 md:py-4 md:text-xs">
-        © {new Date().getFullYear()} SIRI Digital Marketing Agency. All rights reserved.
+      <div className="border-t border-white/10 py-3 text-[11px] text-white/60 md:py-4 md:text-xs">
+        <div className="mx-auto flex max-w-[1520px] flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
+          <span>
+            © {new Date().getFullYear()} SIRI Digital Marketing Agency. All rights reserved.
+          </span>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy-policy" className="transition hover:text-[#E8B86D]">
+              Privacy Policy
+            </Link>
+            <span className="text-white/30">·</span>
+            <Link to="/terms-and-conditions" className="transition hover:text-[#E8B86D]">
+              Terms &amp; Conditions
+            </Link>
+          </div>
+        </div>
       </div>
     </footer>
   );
