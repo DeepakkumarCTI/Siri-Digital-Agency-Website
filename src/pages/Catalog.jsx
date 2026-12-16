@@ -295,7 +295,7 @@ export default function Catalog() {
   const [line1, line2] = HEADING.split("\n");
 
   return (
-    <>
+    <div className="overflow-x-hidden">
       <Helmet>
         <title>Our Services | SIRI Digital Marketing Agency</title>
         <meta
@@ -305,7 +305,7 @@ export default function Catalog() {
       </Helmet>
 
       {/* ---------- Hero ---------- */}
-      <section className="relative overflow-hidden bg-[#FDF8F2] pb-8 pt-6 sm:pb-10 sm:pt-8 lg:pb-10 lg:pt-10">
+      <section className="relative overflow-hidden bg-[#FDF8F2] pb-5 pt-4 sm:pb-10 sm:pt-8 lg:pb-10 lg:pt-10">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-40"
@@ -409,7 +409,7 @@ export default function Catalog() {
             initial={{ opacity: 0, scale: 0.92, rotate: -2 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-            className="relative mx-auto w-full max-w-[320px] sm:max-w-[420px] lg:mx-0 lg:ml-auto lg:mr-4 lg:max-w-[480px] xl:mr-8"
+            className="relative mx-auto w-full max-w-[230px] sm:max-w-[380px] lg:mx-0 lg:ml-auto lg:mr-4 lg:max-w-[480px] xl:mr-8"
           >
             <motion.div
               whileHover={reduceMotion ? {} : { y: -6, rotate: 0.5 }}
@@ -419,7 +419,7 @@ export default function Catalog() {
               <img
                 src="/images/catalog-target.png"
                 alt="Targeted digital marketing growth illustration"
-                className="mx-auto block h-auto max-h-[360px] w-full object-contain mix-blend-multiply sm:max-h-[400px] lg:max-h-[380px] xl:max-h-[420px]"
+                className="mx-auto block h-auto max-h-[220px] w-full object-contain mix-blend-multiply sm:max-h-[380px] lg:max-h-[380px] xl:max-h-[420px]"
                 style={heroImageFade}
                 loading="eager"
               />
@@ -557,7 +557,7 @@ export default function Catalog() {
             whileInView="show"
             viewport={{ once: true, amount: 0.1 }}
           >
-            {services.map((service) => {
+            {services.map((service, index) => {
               const Icon = service.icon;
               const hasPrice = Boolean(service.startingPrice);
               return (
@@ -566,7 +566,9 @@ export default function Catalog() {
                   variants={slideInItem}
                   whileHover={reduceMotion ? {} : { y: -6 }}
                   transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                  className="group flex min-w-0 flex-col rounded-xl border border-[#EFE4D6] bg-white p-2.5 shadow-sm transition-shadow duration-500 hover:border-[#6D1221]/35 hover:shadow-[0_18px_36px_-14px_rgba(109,18,33,0.18)] sm:rounded-2xl sm:p-6"
+                  className={`group flex min-w-0 flex-col rounded-xl border border-[#EFE4D6] bg-white p-2.5 shadow-sm transition-shadow duration-500 hover:border-[#6D1221]/35 hover:shadow-[0_18px_36px_-14px_rgba(109,18,33,0.18)] sm:rounded-2xl sm:p-6 ${
+                    index === services.length - 1 ? "col-span-2 lg:col-span-1" : ""
+                  }`}
                 >
                   {/* Icon and title: icon sits beside the title from 400px up, above it on smaller phones */}
                   <div className="flex min-w-0 flex-col items-start gap-1.5 min-[400px]:flex-row min-[400px]:items-center sm:gap-3">
@@ -884,6 +886,6 @@ export default function Catalog() {
 
       {/* Mobile details sheet (rendered once, opened from any card) */}
       <DetailsSheet service={detailService} onClose={() => setDetailService(null)} />
-    </>
+    </div>
   );
 }
