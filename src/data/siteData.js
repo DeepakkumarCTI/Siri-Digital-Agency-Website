@@ -26,6 +26,9 @@ export const navigation = [
   { label: "Contact", path: "/contact" },
 ];
 
+// NOTE: startingPrice and priceUnit are DEMO values.
+// Replace them with your real rates later. Set startingPrice to
+// null to show "Custom quote" instead of a number.
 export const services = [
   {
     id: "instagram-ads",
@@ -38,6 +41,8 @@ export const services = [
       "Reach the right audience, build a community and turn attention into meaningful business enquiries.",
     icon: Instagram,
     iconBg: "bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af]",
+    startingPrice: 15000, // DEMO
+    priceUnit: "/ month", // DEMO
     details: [
       "Audience-focused campaign planning",
       "Creative ad direction",
@@ -56,6 +61,8 @@ export const services = [
       "Promote your products and services with targeted campaigns designed to connect with potential customers.",
     icon: Facebook,
     iconBg: "bg-[#1877F2]",
+    startingPrice: 15000, // DEMO
+    priceUnit: "/ month", // DEMO
     details: [
       "Campaign and audience planning",
       "Lead generation campaigns",
@@ -74,6 +81,8 @@ export const services = [
       "Introduce your brand to viewers through engaging video advertising and audience targeting.",
     icon: Youtube,
     iconBg: "bg-[#FF0000]",
+    startingPrice: 20000, // DEMO
+    priceUnit: "/ month", // DEMO
     details: [
       "Video campaign planning",
       "Audience targeting",
@@ -92,6 +101,8 @@ export const services = [
       "Connect with people actively searching for products and services like yours on Google.",
     icon: Search,
     iconBg: "bg-[#4285F4]",
+    startingPrice: 18000, // DEMO
+    priceUnit: "/ month", // DEMO
     details: [
       "Keyword and campaign planning",
       "Search advertising setup",
@@ -110,6 +121,8 @@ export const services = [
       "Build a professional online presence with a responsive website that introduces your business clearly.",
     icon: Globe2,
     iconBg: "bg-[#2563EB]",
+    startingPrice: 25000, // DEMO
+    priceUnit: "one-time", // DEMO
     details: [
       "Responsive website design",
       "Business information pages",
