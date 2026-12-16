@@ -75,7 +75,7 @@ export default function Contact() {
         />
       </Helmet>
 
-      <section className="relative overflow-hidden bg-[#FDF8F2] py-12 lg:py-16">
+      <section className="relative overflow-hidden bg-[#FDF8F2] pb-8 pt-10 lg:pb-10 lg:pt-12">
         {/* Decorative burgundy waves */}
         <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#6D1221]/90 blur-[1px] opacity-90" />
         <div className="pointer-events-none absolute -bottom-24 -right-16 h-60 w-96 rounded-tl-[160px] bg-[#6D1221]/90 opacity-90" />

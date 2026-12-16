@@ -8,15 +8,8 @@ import SiriLogo from "../common/SiriLogo";
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const linkClass = ({ isActive }) =>
-    `relative py-1 text-sm font-semibold transition-colors ${
-      isActive
-        ? "text-[#6D1221] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-[#6D1221]"
-        : "text-[#44403C] hover:text-[#6D1221]"
-    }`;
-
   return (
-    <header className="sticky top-0 z-40 border-b border-[#EFE4D6] bg-[#FDF8F2]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#EFE4D6] bg-[#FDF8F2]/92 shadow-[0_4px_20px_-10px_rgba(109,18,33,0.1)] backdrop-blur-md">
       <div className="mx-auto flex max-w-[1520px] items-center justify-between px-4 py-3.5 sm:px-6">
         <Link to="/" onClick={() => setMenuOpen(false)} className="shrink-0">
           <SiriLogo />
@@ -25,15 +18,40 @@ export default function Navbar() {
         <div className="hidden items-center gap-8 md:flex">
           <nav className="flex items-center gap-7">
             {navigation.map((item) => (
-              <NavLink key={item.path} to={item.path} className={linkClass}>
-                {item.label}
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={({ isActive }) =>
+                  `relative py-1.5 text-sm font-semibold transition-colors ${
+                    isActive
+                      ? "text-[#6D1221]"
+                      : "text-[#44403C] hover:text-[#6D1221]"
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <motion.span
+                        layoutId="navActiveLine"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 30,
+                        }}
+                        className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-[#6D1221]"
+                      />
+                    )}
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
 
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-[#6D1221] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#530D19]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#6D1221] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#530D19] hover:shadow-md"
           >
             Get Started <ArrowRight size={15} />
           </Link>

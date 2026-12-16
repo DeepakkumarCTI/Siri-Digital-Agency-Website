@@ -297,7 +297,7 @@ export default function Catalog() {
       </section>
 
       {/* Section 4: Frequently Asked Questions */}
-      <section className="mx-auto max-w-[1520px] px-4 pb-16 sm:px-6">
+      <section className="mx-auto max-w-[1520px] px-4 pb-6 sm:px-6 lg:pb-8">
         <div className="rounded-3xl border border-[#EFE4D6] bg-white p-7 shadow-sm lg:p-10">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
