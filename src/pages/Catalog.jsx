@@ -328,12 +328,17 @@ export default function Catalog() {
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        <div className="relative mx-auto grid max-w-[1520px] items-center gap-8 px-5 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-4">
+        <div className="relative mx-auto grid max-w-[1520px] items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-4">
           {/* Text column */}
-          <motion.div variants={staggerParent(0.12)} initial="hidden" animate="show">
+          <motion.div
+            variants={staggerParent(0.12)}
+            initial="hidden"
+            animate="show"
+            className="text-center lg:text-left"
+          >
             <motion.div
               variants={fadeUp}
-              className="mb-3 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[.2em] text-[#9A5B3C] sm:mb-4 sm:gap-3 sm:text-sm"
+              className="mb-3 flex items-center justify-center gap-2.5 text-[10px] font-bold uppercase tracking-[.2em] text-[#9A5B3C] sm:mb-4 sm:gap-3 sm:text-sm lg:justify-start"
             >
               <span>Our Services</span>
               <motion.span
@@ -374,7 +379,7 @@ export default function Catalog() {
 
             <motion.p
               variants={fadeUp}
-              className="mt-3 max-w-2xl text-[13px] leading-5 text-[#44403C] sm:mt-4 sm:text-lg sm:leading-8 lg:text-xl"
+              className="mx-auto mt-3 max-w-2xl text-[13px] leading-5 text-[#44403C] sm:mt-4 sm:text-lg sm:leading-8 lg:mx-0 lg:text-xl"
             >
               From strategy to success — we offer a complete range of digital
               marketing services.
@@ -384,7 +389,7 @@ export default function Catalog() {
               variants={staggerParent(0.07, 0.3)}
               initial="hidden"
               animate="show"
-              className="mt-5 flex flex-wrap gap-2 sm:mt-6 sm:gap-2.5"
+              className="mt-5 flex flex-wrap justify-center gap-2 sm:mt-6 sm:gap-2.5 lg:justify-start"
             >
               {platforms.map((label) => (
                 <motion.li
@@ -419,36 +424,21 @@ export default function Catalog() {
                 loading="eager"
               />
             </motion.div>
-
-            {/* Floating badge */}
-            <motion.div
-              aria-hidden
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.8, duration: 0.6, ease: EASE }}
-              className="absolute bottom-2 -left-2 flex items-center gap-2 rounded-2xl border border-[#EFE4D6] bg-white px-3 py-2 shadow-lg sm:-left-6"
-            >
-              <motion.div
-                animate={reduceMotion ? {} : { y: [0, -4, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="grid h-8 w-8 place-items-center rounded-lg bg-[#6D1221] text-white"
-              >
-                <Target size={16} />
-              </motion.div>
-              <span className="pr-1 text-xs font-bold text-[#1C1917]">
-                Targeted growth
-              </span>
-            </motion.div>
           </motion.div>
         </div>
       </section>
 
       {/* ---------- Section 1: Services Grid + Let's Grow Together ---------- */}
-      <section className="mx-auto max-w-[1520px] px-4 pb-14 pt-4 sm:px-6">
+      <section className="mx-auto max-w-[1520px] px-4 pb-10 pt-2 sm:px-6 sm:pb-14 sm:pt-4">
         <div className="grid gap-5 lg:grid-cols-4">
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-3 lg:grid-cols-3">
             {services.map((service, index) => (
-              <ServiceCard key={service.id} service={service} index={index} />
+              <div
+                key={service.id}
+                className={index === services.length - 1 ? "col-span-2 lg:col-span-1" : ""}
+              >
+                <ServiceCard service={service} index={index} />
+              </div>
             ))}
           </div>
 
@@ -535,16 +525,16 @@ export default function Catalog() {
       </section>
 
       {/* ---------- Section 2: What's Included + Pricing ---------- */}
-      <section className="border-y border-[#EFE4D6] bg-[#F8EFE4]/70 py-14">
+      <section className="border-y border-[#EFE4D6] bg-[#F8EFE4]/70 py-10 sm:py-14">
         <div className="mx-auto max-w-[1520px] px-4 sm:px-6">
           <motion.div
-            className="mb-6 sm:mb-8"
+            className="mb-6 text-center sm:mb-8 lg:text-left"
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.5 }}
           >
-            <div className="mb-2 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.2em] text-[#9A5B3C] sm:text-xs">
+            <div className="mb-2 flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-[.2em] text-[#9A5B3C] sm:text-xs lg:justify-start">
               <span>Service Deliverables</span>
               <motion.span
                 className="h-[1px] w-14 origin-left bg-[#C89B7B]"
@@ -826,7 +816,7 @@ export default function Catalog() {
       </section>
 
       {/* ---------- Section 4: FAQ ---------- */}
-      <section className="mx-auto max-w-[1520px] px-4 pb-16 sm:px-6">
+      <section className="mx-auto max-w-[1520px] px-4 pb-6 sm:px-6 lg:pb-8">
         <motion.div
           className="rounded-2xl border border-[#EFE4D6] bg-white p-5 shadow-sm sm:rounded-3xl sm:p-7 lg:p-10"
           initial={{ opacity: 0, y: 30 }}
@@ -835,7 +825,7 @@ export default function Catalog() {
           transition={{ duration: 0.7, ease: EASE }}
         >
           <motion.div
-            className="flex flex-col justify-between gap-4 md:flex-row md:items-end"
+            className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:items-end md:text-left"
             variants={fadeUp}
             initial="hidden"
             whileInView="show"

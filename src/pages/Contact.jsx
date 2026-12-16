@@ -183,12 +183,17 @@ export default function Contact() {
           />
         )}
 
-        <div className="relative mx-auto grid max-w-[1520px] gap-8 px-5 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
+        <div className="relative mx-auto grid max-w-[1520px] gap-6 px-4 sm:gap-8 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
           {/* Left: heading, location pills, quick contact buttons */}
-          <motion.div variants={stagger(0.1)} initial="hidden" animate="show">
+          <motion.div
+            variants={stagger(0.1)}
+            initial="hidden"
+            animate="show"
+            className="text-center lg:text-left"
+          >
             <motion.div
               variants={rise}
-              className="mb-2.5 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[.2em] text-[#9A5B3C] sm:mb-3 sm:gap-3 sm:text-xs"
+              className="mb-2.5 flex items-center justify-center gap-2.5 text-[10px] font-bold uppercase tracking-[.2em] text-[#9A5B3C] sm:mb-3 sm:gap-3 sm:text-xs lg:justify-start"
             >
               <span>Get in Touch</span>
               <motion.span
@@ -211,14 +216,17 @@ export default function Contact() {
 
             <motion.p
               variants={fadeUp}
-              className="mt-2.5 max-w-xl text-[13px] leading-5 text-[#44403C] sm:mt-3 sm:text-base sm:leading-7"
+              className="mx-auto mt-2.5 max-w-xl text-[13px] leading-5 text-[#44403C] sm:mt-3 sm:text-base sm:leading-7 lg:mx-0"
             >
               Tell us about your business and goals. We’ll get back to you with
               a plan that fits your budget.
             </motion.p>
 
             {/* Location and coverage */}
-            <motion.div variants={rise} className="mt-4 flex flex-wrap gap-2 sm:mt-5 sm:gap-2.5">
+            <motion.div
+              variants={rise}
+              className="mt-4 flex flex-wrap justify-center gap-2 sm:mt-5 sm:gap-2.5 lg:justify-start"
+            >
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EFE4D6] bg-white px-3 py-1 text-[11px] font-semibold text-[#6D1221] shadow-sm sm:px-3.5 sm:py-1.5 sm:text-xs">
                 <MapPin size={12} />
                 Gandhipuram, Coimbatore
@@ -313,7 +321,7 @@ export default function Contact() {
       </section>
 
       {/* ---------- Body: contact details + form ---------- */}
-      <section className="relative mx-auto max-w-[1520px] px-4 pb-16 pt-5 sm:px-6 sm:pt-6 lg:pb-20">
+      <section className="relative mx-auto max-w-[1520px] px-4 pb-8 pt-4 sm:px-6 sm:pt-6 lg:pb-12">
         <div className="grid gap-5 sm:gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
           {/* Contact details card */}
           <motion.aside
