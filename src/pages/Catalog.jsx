@@ -825,12 +825,6 @@ export default function Catalog() {
         </div>
       </section>
 
-<<<<<<< HEAD
-      {/* Section 4: Frequently Asked Questions */}
-      <section className="mx-auto max-w-[1520px] px-4 pb-6 sm:px-6 lg:pb-8">
-        <div className="rounded-3xl border border-[#EFE4D6] bg-white p-7 shadow-sm lg:p-10">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-=======
       {/* ---------- Section 4: FAQ ---------- */}
       <section className="mx-auto max-w-[1520px] px-4 pb-16 sm:px-6">
         <motion.div
@@ -847,7 +841,6 @@ export default function Catalog() {
             whileInView="show"
             viewport={{ once: true }}
           >
->>>>>>> 154eb01 (Update by Deepak)
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#9A5B3C] sm:text-xs">
                 Common Questions
