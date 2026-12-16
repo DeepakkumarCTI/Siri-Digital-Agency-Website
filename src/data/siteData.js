@@ -9,17 +9,19 @@ import {
 export const siteInfo = {
   name: "SIRI Digital Marketing Agency",
   shortName: "SIRI",
+  tagline: "Digital Marketing Agency",
   phone: "+91 99943 30989",
   phoneLink: "+919994330989",
   whatsapp: "919994330989",
+  email: "info@digitalpro.in",
   address:
-    "No.247, 1st Floor, 6th St, Opp. Shree Devi Textile, Cross Cut Road, Gandhipuram, Coimbatore - 641 012",
+    "No.247, 1st Floor, 6th St, OPP.Shree Devi Textile, Cross Cut Road, Gandhipuram, Coimbatore - 641 012",
   city: "Coimbatore, Tamil Nadu",
 };
 
 export const navigation = [
   { label: "Home", path: "/" },
-  { label: "About Us", path: "/about" },
+  { label: "About", path: "/about" },
   { label: "Catalog", path: "/catalog" },
   { label: "Contact", path: "/contact" },
 ];
@@ -30,11 +32,12 @@ export const services = [
     number: "01",
     title: "Instagram Ads",
     shortTitle: "Instagram",
-    category: "Social media advertising",
+    category: "Social Media Advertising",
+    shortDesc: "Grow your brand on Instagram",
     description:
       "Reach the right audience, build a community and turn attention into meaningful business enquiries.",
     icon: Instagram,
-    gradient: "from-pink-500 to-orange-400",
+    iconBg: "bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af]",
     details: [
       "Audience-focused campaign planning",
       "Creative ad direction",
@@ -47,11 +50,12 @@ export const services = [
     number: "02",
     title: "Facebook Ads",
     shortTitle: "Facebook",
-    category: "Social media advertising",
+    category: "Social Media Advertising",
+    shortDesc: "Reach the right audience",
     description:
       "Promote your products and services with targeted campaigns designed to connect with potential customers.",
     icon: Facebook,
-    gradient: "from-blue-500 to-indigo-500",
+    iconBg: "bg-[#1877F2]",
     details: [
       "Campaign and audience planning",
       "Lead generation campaigns",
@@ -64,11 +68,12 @@ export const services = [
     number: "03",
     title: "YouTube Ads",
     shortTitle: "YouTube",
-    category: "Video advertising",
+    category: "Video Advertising",
+    shortDesc: "Boost your video presence",
     description:
       "Introduce your brand to viewers through engaging video advertising and audience targeting.",
     icon: Youtube,
-    gradient: "from-red-500 to-rose-600",
+    iconBg: "bg-[#FF0000]",
     details: [
       "Video campaign planning",
       "Audience targeting",
@@ -81,11 +86,12 @@ export const services = [
     number: "04",
     title: "Google Ads",
     shortTitle: "Google",
-    category: "Search advertising",
+    category: "Search Advertising",
+    shortDesc: "Get more customers with Google Ads",
     description:
       "Connect with people actively searching for products and services like yours on Google.",
     icon: Search,
-    gradient: "from-cyan-400 to-blue-500",
+    iconBg: "bg-[#4285F4]",
     details: [
       "Keyword and campaign planning",
       "Search advertising setup",
@@ -98,11 +104,12 @@ export const services = [
     number: "05",
     title: "Website Creation",
     shortTitle: "Websites",
-    category: "Website development",
+    category: "Website Development",
+    shortDesc: "Build a professional website",
     description:
       "Build a professional online presence with a responsive website that introduces your business clearly.",
     icon: Globe2,
-    gradient: "from-violet-500 to-fuchsia-500",
+    iconBg: "bg-[#2563EB]",
     details: [
       "Responsive website design",
       "Business information pages",

@@ -5,9 +5,9 @@ import WhatsAppWidget from "../common/WhatsAppWidget";
 
 export default function Layout() {
   return (
-    <div className="min-h-screen bg-[#080f35] text-white">
+    <div className="flex min-h-screen flex-col bg-[#FDF8F2] text-[#1C1917]">
       <Navbar />
-      <main>
+      <main className="flex-1">
         <Outlet />
       </main>
       <Footer />

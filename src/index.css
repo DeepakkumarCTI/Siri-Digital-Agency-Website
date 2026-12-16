@@ -1,11 +1,18 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-accent: "Space Grotesk", system-ui, sans-serif;
+}
+
 :root {
-  font-family: "DM Sans", sans-serif;
-  color: #f8faff;
-  background: #080f35;
+  font-family: "Inter", system-ui, sans-serif;
+  color: #1c1917;
+  background: #fdf8f2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 html {
@@ -15,6 +22,20 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  background-color: #fdf8f2;
+  color: #1c1917;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.font-accent {
+  font-family: "Space Grotesk", system-ui, sans-serif;
 }
 
 * {
@@ -22,6 +43,6 @@ body {
 }
 
 ::selection {
-  background: #c5ff4a;
-  color: #080f35;
+  background: #6d1221;
+  color: #fdf8f2;
 }

@@ -1,29 +1,48 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Facebook,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  Search,
+  User,
+  Youtube,
+} from "lucide-react";
 import { useSearchParams } from "react-router-dom";
-import PageHero from "../components/common/PageHero";
 import { services, siteInfo } from "../data/siteData";
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
   const [form, setForm] = useState({
     name: "",
-    phone: "",
-    service: "Instagram Ads",
+    email: "",
     message: "",
   });
   const [opened, setOpened] = useState(false);
 
   useEffect(() => {
     const requestedService = searchParams.get("service");
-    if (requestedService && services.some((service) => service.title === requestedService)) {
-      setForm((current) => ({ ...current, service: requestedService }));
+    if (
+      requestedService &&
+      services.some((service) => service.title === requestedService)
+    ) {
+      setForm((current) => ({
+        ...current,
+        message: current.message || `I'm interested in ${requestedService}.`,
+      }));
     }
   }, [searchParams]);
 
   const updateField = (event) => {
-    setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+    setForm((current) => ({
+      ...current,
+      [event.target.name]: event.target.value,
+    }));
   };
 
   const handleSubmit = (event) => {
@@ -31,10 +50,10 @@ export default function Contact() {
     const message = [
       "Hi SIRI!",
       `Name: ${form.name}`,
-      `Phone: ${form.phone}`,
-      `Service: ${form.service}`,
-      `Message: ${form.message || "I would like to know more."}`,
+      `Email: ${form.email}`,
+      `Message: ${form.message || "I would like to know more about your services."}`,
     ].join("\n");
+
     window.open(
       `https://wa.me/${siteInfo.whatsapp}?text=${encodeURIComponent(message)}`,
       "_blank",
@@ -44,67 +63,196 @@ export default function Contact() {
   };
 
   const inputClass =
-    "mt-2 w-full rounded-xl border border-white/10 bg-[#080f35] px-4 py-4 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#c5ff4a]";
+    "w-full rounded-xl border border-[#E7D8C6] bg-[#FDFBF8] py-3.5 pl-11 pr-4 text-sm text-[#1C1917] outline-none transition placeholder:text-[#A89F96] focus:border-[#6D1221] focus:bg-white";
 
   return (
     <>
       <Helmet>
         <title>Contact SIRI | Digital Marketing Agency Coimbatore</title>
-        <meta name="description" content="Contact SIRI Digital Marketing Agency in Gandhipuram, Coimbatore for digital advertising and website creation." />
+        <meta
+          name="description"
+          content="Contact SIRI Digital Marketing Agency in Gandhipuram, Coimbatore for digital advertising and website creation."
+        />
       </Helmet>
-      <PageHero
-        eyebrow="Let’s talk"
-        title={<>Your next big<br /><span className="text-[#c5ff4a]">idea starts here.</span></>}
-        description="Have a project in mind or want to know which service is right for your business? Send us a message."
-      />
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
-        <div>
-          <div className="mb-5 flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[.28em] text-[#c5ff4a]"><span className="h-px w-8 bg-[#c5ff4a]" />Contact details</div>
-          <h2 className="font-display text-3xl font-bold tracking-[-.04em]">Let’s create something<br />worth talking about.</h2>
-          <p className="mt-5 max-w-sm leading-7 text-white/55">Reach out to us directly or fill in the form. We’ll connect with you on WhatsApp.</p>
-          <div className="mt-10 space-y-6">
-            <a href={`tel:${siteInfo.phoneLink}`} className="group flex items-center gap-4">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-[#c5ff4a]"><Phone /></span>
-              <span><small className="block text-xs text-white/40">Call us</small><b className="mt-1 block group-hover:text-[#c5ff4a]">{siteInfo.phone}</b></span>
-            </a>
-            <a href={`https://wa.me/${siteInfo.whatsapp}`} target="_blank" rel="noreferrer" className="group flex items-center gap-4">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-[#c5ff4a]"><MessageCircle /></span>
-              <span><small className="block text-xs text-white/40">WhatsApp</small><b className="mt-1 block group-hover:text-[#c5ff4a]">Chat with our team</b></span>
-            </a>
-            <div className="flex items-center gap-4">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-[#c5ff4a]"><MapPin /></span>
-              <span><small className="block text-xs text-white/40">Visit us</small><b className="mt-1 block max-w-xs text-sm leading-6">{siteInfo.address}</b></span>
+
+      <section className="relative overflow-hidden bg-[#FDF8F2] py-12 lg:py-16">
+        {/* Decorative burgundy waves */}
+        <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-[#6D1221]/90 blur-[1px] opacity-90" />
+        <div className="pointer-events-none absolute -bottom-24 -right-16 h-60 w-96 rounded-tl-[160px] bg-[#6D1221]/90 opacity-90" />
+
+        <div className="relative mx-auto grid max-w-[1520px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+          {/* Left column */}
+          <div className="lg:border-r lg:border-[#E2CEB9] lg:pr-12">
+            <div className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[.2em] text-[#9A5B3C]">
+              <span>Get in Touch</span>
+              <span className="h-[1px] w-16 bg-[#C89B7B]" />
+            </div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#1C1917] sm:text-4xl"
+            >
+              We’d Love to
+              <br />
+              Hear From You
+            </motion.h1>
+
+            <p className="mt-3 max-w-sm text-sm leading-6 text-[#44403C] sm:text-base">
+              Have a question or need our services? Feel free to reach out!
+            </p>
+
+            <div className="mt-8 space-y-5">
+              <a
+                href={`tel:${siteInfo.phoneLink}`}
+                className="group flex items-center gap-4"
+              >
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#6D1221] text-white shadow-sm transition group-hover:bg-[#530D19]">
+                  <Phone size={18} />
+                </span>
+                <span className="text-sm font-semibold text-[#1C1917] group-hover:text-[#6D1221]">
+                  {siteInfo.phone}
+                </span>
+              </a>
+
+              <div className="flex items-start gap-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#6D1221] text-white shadow-sm">
+                  <MapPin size={18} />
+                </span>
+                <span className="max-w-xs text-sm leading-6 text-[#1C1917]">
+                  {siteInfo.address}
+                </span>
+              </div>
+
+              <a
+                href={`mailto:${siteInfo.email}`}
+                className="group flex items-center gap-4"
+              >
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#6D1221] text-white shadow-sm transition group-hover:bg-[#530D19]">
+                  <Mail size={18} />
+                </span>
+                <span className="text-sm font-semibold text-[#1C1917] group-hover:text-[#6D1221]">
+                  {siteInfo.email}
+                </span>
+              </a>
+            </div>
+
+            {/* Social icons row */}
+            <div className="mt-8 flex items-center gap-3">
+              <a
+                href={`https://wa.me/${siteInfo.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white shadow-sm transition hover:scale-105"
+              >
+                <Instagram size={17} />
+              </a>
+              <a
+                href={`https://wa.me/${siteInfo.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="grid h-9 w-9 place-items-center rounded-full bg-[#1877F2] text-white shadow-sm transition hover:scale-105"
+              >
+                <Facebook size={17} />
+              </a>
+              <a
+                href={`https://wa.me/${siteInfo.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="YouTube"
+                className="grid h-9 w-9 place-items-center rounded-full bg-[#FF0000] text-white shadow-sm transition hover:scale-105"
+              >
+                <Youtube size={17} />
+              </a>
+              <a
+                href={`https://wa.me/${siteInfo.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Google"
+                className="grid h-9 w-9 place-items-center rounded-full border border-[#E7D8C6] bg-white text-[#4285F4] shadow-sm transition hover:scale-105"
+              >
+                <Search size={16} />
+              </a>
             </div>
           </div>
-        </div>
 
-        <form onSubmit={handleSubmit} className="rounded-[2rem] border border-white/10 bg-white/[.045] p-6 sm:p-9">
-          <div className="mb-8 flex items-center justify-between">
-            <div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#c5ff4a]">Project enquiry</p><h3 className="mt-2 font-display text-2xl font-bold">Tell us what you need.</h3></div>
-            <Send className="text-[#c5ff4a]" />
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="text-xs font-bold text-white/65">Your name
-              <input required name="name" value={form.name} onChange={updateField} placeholder="Enter your name" className={inputClass} />
-            </label>
-            <label className="text-xs font-bold text-white/65">Phone number
-              <input required name="phone" type="tel" pattern="[0-9+() -]{8,18}" value={form.phone} onChange={updateField} placeholder="Enter phone number" className={inputClass} />
-            </label>
-          </div>
-          <label className="mt-5 block text-xs font-bold text-white/65">Service interested in
-            <select name="service" value={form.service} onChange={updateField} className={inputClass}>
-              {services.map((service) => <option key={service.id} value={service.title}>{service.title}</option>)}
-            </select>
-          </label>
-          <label className="mt-5 block text-xs font-bold text-white/65">Your message
-            <textarea name="message" rows="4" value={form.message} onChange={updateField} placeholder="Tell us a little about your project..." className={`${inputClass} resize-none`} />
-          </label>
-          <button type="submit" className="mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-[#c5ff4a] px-6 py-4 text-sm font-extrabold text-[#101a3e] transition hover:-translate-y-1 hover:bg-white">
-            Send enquiry on WhatsApp <Send size={17} />
-          </button>
-          {opened && <p className="mt-4 text-center text-xs text-[#c5ff4a]">Your WhatsApp enquiry has been opened in a new tab.</p>}
-          <p className="mt-4 text-center text-[11px] leading-5 text-white/35">Submitting this form opens WhatsApp with your details. It does not save information on this website.</p>
-        </form>
+          {/* Right column: Send Us a Message Card */}
+          <motion.form
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            onSubmit={handleSubmit}
+            className="rounded-3xl border border-[#EFE4D6] bg-white p-7 shadow-[0_20px_50px_-15px_rgba(109,18,33,0.14)] sm:p-9"
+          >
+            <h2 className="text-center font-display text-2xl font-bold text-[#1C1917]">
+              Send Us a Message
+            </h2>
+
+            <div className="mt-6 space-y-4">
+              <div className="relative">
+                <User
+                  size={17}
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#9A8B7E]"
+                />
+                <input
+                  required
+                  name="name"
+                  value={form.name}
+                  onChange={updateField}
+                  placeholder="Your Name"
+                  className={inputClass}
+                />
+              </div>
+
+              <div className="relative">
+                <Mail
+                  size={17}
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#9A8B7E]"
+                />
+                <input
+                  required
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={updateField}
+                  placeholder="Your Email"
+                  className={inputClass}
+                />
+              </div>
+
+              <div className="relative">
+                <MessageSquare
+                  size={17}
+                  className="pointer-events-none absolute left-4 top-4 text-[#9A8B7E]"
+                />
+                <textarea
+                  name="message"
+                  rows="4"
+                  value={form.message}
+                  onChange={updateField}
+                  placeholder="Your Message"
+                  className={`${inputClass} resize-none`}
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-full bg-[#6D1221] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#530D19]"
+            >
+              Send Message <ArrowRight size={16} />
+            </button>
+
+            {opened && (
+              <p className="mt-4 text-center text-xs font-medium text-[#6D1221]">
+                Your message has been opened in WhatsApp!
+              </p>
+            )}
+          </motion.form>
+        </div>
       </section>
     </>
   );

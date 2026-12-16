@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function Button({
   children,
@@ -8,15 +8,16 @@ export default function Button({
   variant = "primary",
   className = "",
   external = false,
+  showArrow = true,
 }) {
   const styles =
     variant === "outline"
-      ? "border border-white/20 text-white hover:border-[#c5ff4a] hover:text-[#c5ff4a]"
-      : variant === "dark"
-        ? "bg-[#101a3e] text-white hover:bg-white hover:text-[#101a3e]"
-        : "bg-[#c5ff4a] text-[#101a3e] hover:bg-white";
+      ? "border border-[#D6C3B0] bg-white/80 text-[#1C1917] hover:border-[#6D1221] hover:text-[#6D1221]"
+      : variant === "gold"
+        ? "bg-[#E8B86D] text-[#2D080F] hover:bg-[#F1C987]"
+        : "bg-[#6D1221] text-white hover:bg-[#530D19]";
 
-  const classes = `inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-sm font-extrabold transition duration-300 hover:-translate-y-1 ${styles} ${className}`;
+  const classes = `inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold shadow-sm transition duration-300 hover:-translate-y-0.5 ${styles} ${className}`;
 
   if (href) {
     return (
@@ -27,7 +28,7 @@ export default function Button({
         rel={external ? "noreferrer" : undefined}
       >
         {children}
-        <ArrowUpRight size={18} />
+        {showArrow && <ArrowRight size={16} />}
       </a>
     );
   }
@@ -35,7 +36,7 @@ export default function Button({
   return (
     <Link to={to || "/contact"} className={classes}>
       {children}
-      <ArrowUpRight size={18} />
+      {showArrow && <ArrowRight size={16} />}
     </Link>
   );
 }
